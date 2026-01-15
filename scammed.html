@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>⚠️ Demo Result</title>
+
+  <style>
+    :root{
+      --bg:#120000;
+      --panel: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.16);
+      --danger:#ff4d4d;
+      --text:#fff;
+      --muted: rgba(255,255,255,.78);
+      --shadow: 0 30px 90px rgba(0,0,0,.65);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      display:grid;
+      place-items:center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 15%, rgba(255,77,77,.14), transparent 60%),
+        radial-gradient(900px 500px at 80% 25%, rgba(255,183,77,.10), transparent 60%),
+        linear-gradient(180deg, #1a0000, var(--bg));
+      text-align:center;
+    }
+
+    .wrap{
+      width: min(860px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 28px;
+    }
+
+    .title{
+      font-weight: 1000;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: var(--danger);
+      margin: 0 0 10px;
+    }
+
+    .subtitle{
+      margin: 0 auto;
+      max-width: 70ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .callout{
+      margin: 18px auto 0;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,77,77,.30);
+      background: rgba(255,77,77,.10);
+      color: rgba(255,255,255,.92);
+      max-width: 70ch;
+      line-height: 1.55;
+    }
+
+    .actions{
+      margin-top: 18px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn{
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      font-weight: 800;
+      cursor:pointer;
+      text-decoration: none;
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+    }
+
+    .btn.primary{
+      background: linear-gradient(90deg, #ff4d4d, #ffb25a);
+      color:#200;
+      border: none;
+    }
+
+    .fine{
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,.68);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 class="title">You have been scammed</h1>
+
+    <p class="subtitle">
+      If this were a real phishing website, your login details could be stolen instantly.
+      This page is used for a presentation demo to show how easy it is to trust a fake login screen.
+    </p>
+
+    <div class="callout">
+      ✅ Demo note: No data was stored or sent anywhere. This was only a scripted redirect.
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="index.html">↩ Try Again</a>
+      <a class="btn" href="#" onclick="history.back(); return false;">⬅ Back</a>
+    </div>
+
+    <div class="fine">
+      Security tip: Always verify the URL, use a password manager, and avoid logging in from random links.
+    </div>
+  </main>
+</body>
+</html>

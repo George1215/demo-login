@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login • Demo Portal</title>
+
+  <style>
+    /* =========================
+       Base + layout
+       ========================= */
+    :root{
+      --bg-1:#0b1324;
+      --bg-2:#07101f;
+      --card:#0f1b33cc;
+      --stroke:#ffffff26;
+      --text:#eef3ff;
+      --muted:#b8c3dd;
+      --accent:#4cb5de;
+      --accent2:#7aa7ff;
+      --danger:#ff4d4d;
+      --shadow: 0 30px 90px rgba(0,0,0,.55);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(122,167,255,.25), transparent 60%),
+        radial-gradient(1000px 600px at 80% 20%, rgba(76,181,222,.20), transparent 55%),
+        radial-gradient(900px 600px at 50% 90%, rgba(255,77,77,.08), transparent 55%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      overflow-x:hidden;
+    }
+
+    /* =========================
+       Background slider (fake carousel)
+       ========================= */
+    .hero{
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 24px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .slides{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .slide{
+      position:absolute;
+      inset:-60px;
+      opacity:0;
+      transform: scale(1.03);
+      animation: fade 18s infinite;
+      filter: saturate(1.1) contrast(1.05);
+    }
+    .slide:nth-child(1){
+      background:
+        radial-gradient(600px 400px at 20% 30%, rgba(76,181,222,.25), transparent 60%),
+        radial-gradient(700px 480px at 80% 20%, rgba(122,167,255,.20), transparent 60%),
+        linear-gradient(120deg, rgba(255,255,255,.06), transparent 55%),
+        linear-gradient(180deg, #0b1324, #06101f);
+      animation-delay: 0s;
+    }
+    .slide:nth-child(2){
+      background:
+        radial-gradient(700px 520px at 15% 25%, rgba(255,183,77,.14), transparent 60%),
+        radial-gradient(700px 520px at 85% 20%, rgba(76,181,222,.18), transparent 60%),
+        linear-gradient(130deg, rgba(255,255,255,.05), transparent 55%),
+        linear-gradient(180deg, #0a1322, #050b15);
+      animation-delay: 6s;
+    }
+    .slide:nth-child(3){
+      background:
+        radial-gradient(700px 520px at 20% 20%, rgba(255,77,77,.13), transparent 60%),
+        radial-gradient(700px 520px at 80% 20%, rgba(122,167,255,.16), transparent 60%),
+        linear-gradient(140deg, rgba(255,255,255,.05), transparent 55%),
+        linear-gradient(180deg, #0b1220, #05060a);
+      animation-delay: 12s;
+    }
+
+    @keyframes fade{
+      0%   { opacity: 0; }
+      8%   { opacity: 1; }
+      33%  { opacity: 1; }
+      41%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* =========================
+       Card layout (same “structure idea”: left visual + right form)
+       ========================= */
+    .content{
+      width: min(980px, 100%);
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      z-index:1;
+    }
+
+    @media (max-width: 900px){
+      .content{ grid-template-columns: 1fr; }
+    }
+
+    .panel{
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+
+    /* Left “info/branding” panel */
+    .brand{
+      padding: 26px;
+      position: relative;
+      min-height: 420px;
+    }
+
+    .brand::before{
+      content:"";
+      position:absolute;
+      inset:-80px;
+      background:
+        radial-gradient(420px 280px at 20% 20%, rgba(76,181,222,.25), transparent 60%),
+        radial-gradient(520px 360px at 90% 30%, rgba(122,167,255,.22), transparent 60%),
+        radial-gradient(520px 360px at 40% 95%, rgba(255,77,77,.10), transparent 60%);
+      pointer-events:none;
+    }
+
+    .logo{
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid;
+      place-items:center;
+      color:#06101f;
+      font-weight: 900;
+      letter-spacing:.5px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand h1{
+      margin: 16px 0 8px;
+      font-size: 28px;
+      line-height: 1.1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 52ch;
+      position: relative;
+      z-index: 1;
+      line-height: 1.45;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chip{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+      color: #dfe7ff;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Right login panel */
+    .login{
+      padding: 26px;
+      display:flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 420px;
+    }
+
+    .login h2{
+      margin: 0 0 6px;
+      font-size: 20px;
+      letter-spacing: .2px;
+    }
+
+    .login .hint{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .field{
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .field input{
+      width: 100%;
+      padding: 14px 44px 14px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+    }
+
+    .field input:focus{
+      border-color: rgba(122,167,255,.75);
+      box-shadow: 0 0 0 4px rgba(122,167,255,.15);
+    }
+
+    .icon-btn{
+      position:absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: #eaf0ff;
+      cursor: pointer;
+      display:grid;
+      place-items:center;
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .row a{
+      color: #d9e6ff;
+      text-decoration: none;
+      opacity:.9;
+    }
+    .row a:hover{ text-decoration: underline; }
+
+    .btn{
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      letter-spacing: .3px;
+      color: #06101f;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+    }
+
+    .btn:active{ transform: translateY(1px); }
+    .btn[disabled]{ opacity:.75; cursor:not-allowed; }
+
+    .fineprint{
+      margin-top: 14px;
+      color: rgba(238,243,255,.72);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* tiny top watermark */
+    .watermark{
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.18);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      color: rgba(238,243,255,.88);
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="watermark">DEMO LOGIN • Type anything • Redirects to scammed page</div>
+
+  <section class="hero">
+    <div class="slides" aria-hidden="true">
+      <div class="slide"></div>
+      <div class="slide"></div>
+      <div class="slide"></div>
+    </div>
+
+    <div class="content">
+      <!-- Left / branding -->
+      <div class="panel brand">
+        <div class="logo">D</div>
+        <h1>Demo Portal</h1>
+        <p>
+          This is a scripted demo page for presentations.
+          Enter any random details — it will “pretend” to log in and then redirect.
+        </p>
+
+        <div class="chips">
+          <span class="chip">No backend</span>
+          <span class="chip">No storage</span>
+          <span class="chip">No network calls</span>
+          <span class="chip">Presentation-friendly</span>
+        </div>
+      </div>
+
+      <!-- Right / login -->
+      <div class="panel login">
+        <h2>Login</h2>
+        <p class="hint">Enter anything. This page does not validate credentials.</p>
+
+        <form id="fakeLogin" autocomplete="off">
+          <div class="field">
+            <input type="text" placeholder="Username / Email" required />
+            <button class="icon-btn" type="button" tabindex="-1" aria-label="email icon">✉️</button>
+          </div>
+
+          <div class="field">
+            <input id="pwd" type="password" placeholder="Password" required />
+            <button class="icon-btn" type="button" id="togglePwd" aria-label="toggle password">👁️</button>
+          </div>
+
+          <div class="row">
+            <label style="display:flex; align-items:center; gap:8px;">
+              <input type="checkbox" style="accent-color: var(--accent);" />
+              Remember me
+            </label>
+            <a href="#" onclick="return false;">Forgot password?</a>
+          </div>
+
+          <button class="btn" id="loginBtn" type="submit">Login</button>
+
+          <div class="fineprint">
+            Tip: In real life, always verify the website URL before entering credentials.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Toggle password visibility (doesn't read the value)
+    (function () {
+      const toggle = document.getElementById("togglePwd");
+      const pwd = document.getElementById("pwd");
+      if (!toggle || !pwd) return;
+
+      toggle.addEventListener("click", () => {
+        pwd.type = (pwd.type === "password") ? "text" : "password";
+      });
+    })();
+
+    // Fake login flow: prevent submit + redirect (doesn't read/store/send inputs)
+    (function () {
+      const form = document.getElementById("fakeLogin");
+      const btn = document.getElementById("loginBtn");
+      if (!form) return;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (btn) {
+          const old = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "Logging in...";
+          setTimeout(() => {
+            btn.textContent = old;
+            btn.disabled = false;
+            window.location.href = "scammed.html";
+          }, 800);
+        } else {
+          window.location.href = "scammed.html";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
